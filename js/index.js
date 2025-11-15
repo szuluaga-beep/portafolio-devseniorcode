@@ -1,3 +1,27 @@
+// Theme toggle functionality
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Check for saved theme preference or default to light mode
+const currentTheme = localStorage.getItem('theme') || 'light';
+
+// Apply the saved theme
+if (currentTheme === 'dark') {
+    body.setAttribute('data-theme', 'dark');
+    themeToggle.checked = true;
+}
+
+// Theme toggle event listener
+themeToggle.addEventListener('change', function() {
+    if (this.checked) {
+        body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        body.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+    }
+});
+
 // Form submission handler
 const contactForm = document.querySelector('.contact-form');
 
